@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RUET ME'24 - Section B</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Serif+Display&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #FFF5EB;
+      --text: #232323;
+      --outline: #fcebdac5;
+      --accent: #c7875c;
+      --card-shadow: 0 4px 24px rgba(78,78,78,0.08);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Playfair Display', Georgia, serif;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 48px 24px 12px;
+    }
+
+    .site-header img {
+      max-height: 80px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* ── SECTION TITLE ── */
+    .section-title-wrap {
+      text-align: center;
+      padding: 24px 24px 16px;
+      position: relative;
+    }
+
+    .section-title-wrap h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      position: relative;
+      display: inline-block;
+    }
+    
+    .section-subtitle {
+      margin-top: 10px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      opacity: 0.85;
+    }
+
+    /* ── GRID ── */
+    .cards-section {
+      padding: 44px 40px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 32px 28px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--bg);
+      border: 1.5px solid var(--outline);
+      border-radius: 18px;
+      padding: 32px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
+    }
+
+    .tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #232323;
+      color: #FFF5EB;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 36px rgba(78,78,78,0.13);
+    }
+
+    .card-photo-wrap {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--outline);
+      box-shadow: 0 2px 12px rgba(212,149,106,0.18);
+      flex-shrink: 0;
+    }
+
+    .card-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-name {
+      font-family: 'Times New Roman', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+      margin-top: 4px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: background-color 0.2s;
+    }
+
+    .card-name:hover {
+      background-color: rgba(199, 135, 92, 0.1);
+    }
+
+    .card-id {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.82rem;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      font-weight: 600;
+    }
+
+    .card-college {
+      font-family: 'Calibri', sans-serif;
+      font-size: 0.82rem;
+      color: var(--text);
+      letter-spacing: 0.06em;
+      font-weight: 600;
+      margin-top: auto;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: background-color 0.2s;
+    }
+
+    .card-college:hover {
+      background-color: rgba(199, 135, 92, 0.1);
+    }
+
+    .card-socials {
+      display: flex;
+      gap: 14px;
+      margin-top: 5px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-socials a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--outline);
+      background: #fff9f3;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+
+    .card-socials a:hover {
+      background: var(--outline);
+      border-color: var(--accent);
+      transform: scale(1.12);
+    }
+
+    .card-socials a img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+    }
+
+    /* ── MODAL ── */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 32px;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+
+    .modal-content h2 {
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1.5px solid var(--outline);
+      border-radius: 6px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 24px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-save {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    .btn-save:hover {
+      opacity: 0.9;
+    }
+
+    .btn-cancel {
+      background: transparent;
+      border: 1.5px solid var(--outline);
+      color: var(--text);
+    }
+
+    .btn-cancel:hover {
+      background: var(--outline);
+    }
+
+    /* ── FOOTER / ADDRESS ── */
+    .address-section {
+      background-color: var(--text);
+      color: var(--bg);
+      font-family: 'Calibri', sans-serif;
+      padding: 56px 40px 48px;
+      text-align: center;
+    }
+
+    .address-section .footer-logo {
+      max-height: 56px;
+      width: auto;
+      opacity: 0.9;
+      margin-bottom: 24px;
+      filter: brightness(0) invert(1) sepia(0.2);
+    }
+
+    .address-section h2 {
+      font-size: 1rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      opacity: 0.6;
+      font-weight: 600;
+    }
+
+    .address-section .address-body {
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.9;
+      font-size: 0.97rem;
+      font-weight: 300;
+    }
+
+    .address-section .address-body strong {
+      font-weight: 600;
+    }
+
+    .address-section .divider {
+      width: 48px;
+      height: 1.5px;
+      background: var(--outline);
+      margin: 20px auto;
+      opacity: 0.45;
+      border-radius: 2px;
+    }
+
+    .address-section a {
+      color: var(--outline);
+      text-decoration: none;
+      font-weight: 600;
+      transition: opacity 0.15s;
+    }
+
+    .address-section a:hover {
+      opacity: 0.75;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      margin-top: 28px;
+      font-size: 0.78rem;
+      opacity: 0.35;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .cards-section {
+        padding: 32px 18px 48px;
+      }
+      .cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 22px 16px;
+      }
+      .address-section {
+        padding: 44px 22px 36px;
+      }
+      .modal-content {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header class="site-header">
+    <img src="ruetme24logo.png" alt="RUET ME'24 Logo" />
+  </header>
+
+  <!-- ── SECTION TITLE ── -->
+  <div class="section-title-wrap">
+    <h1>Section B</h1>
+    <p class="section-subtitle">Department of Mechanical Engineering · RUET · 2024 Series</p>
+  </div>
+
+  <main class="cards-section">
+    <div class="cards-grid" id="cardsGrid">
+      <!-- Cards will be generated here by JavaScript -->
+    </div>
+  </main>
+
+  <!-- ── MODAL FOR EDITING ── -->
+  <div class="modal" id="editModal">
+    <div class="modal-content">
+      <h2>Edit Student Information</h2>
+      <div class="form-group">
+        <label for="editName">Student Name</label>
+        <input type="text" id="editName" placeholder="Enter student name">
+      </div>
+      <div class="form-group">
+        <label for="editCollege">College/School</label>
+        <input type="text" id="editCollege" placeholder="Enter college name">
+      </div>
+      <div class="form-group">
+        <label for="editFacebook">Facebook Link</label>
+        <input type="url" id="editFacebook" placeholder="https://facebook.com/...">
+      </div>
+      <div class="form-group">
+        <label for="editWhatsapp">WhatsApp Number</label>
+        <input type="tel" id="editWhatsapp" placeholder="+880...">
+      </div>
+      <div class="form-group">
+        <label for="editEmail">Email</label>
+        <input type="email" id="editEmail" placeholder="email@example.com">
+      </div>
+      <div class="modal-buttons">
+        <button class="btn btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-save" onclick="saveStudent()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ADDRESS SECTION ── -->
+  <footer class="address-section">
+    <img src="ruetme24logo.png" alt="RUET ME'24 Logo" class="footer-logo" />
+    <h2>Contact &amp; Address</h2>
+    <div class="address-body">
+      <strong>Department of Mechanical Engineering</strong><br />
+      Rajshahi University of Engineering &amp; Technology (RUET)<br />
+      Kazla, Rajshahi-6204, Bangladesh
+    </div>
+    <div class="divider"></div>
+    <div class="address-body">
+      <strong>Email:</strong>
+      <a href="mailto:ruet.me24b@gmail.com">ruet.me24b@gmail.com</a>
+    </div>
+    <div class="address-body">
+      <strong>Facebook:</strong>
+      <a href="https://facebook.com/ruetme24" target="_blank" rel="noopener">
+        facebook.com/ruetme24
+      </a>
+    </div>
+    <div class="footer-bottom">© 2024 RUET ME'24 Section B. All rights reserved.</div>
+  </footer>
+
+  <script>
+    // Student data storage
+    let students = {};
+    let currentEditingId = null;
+
+    // Initialize students from localStorage or create empty ones
+    function initializeStudents() {
+      const saved = localStorage.getItem('studentsData');
+      if (saved) {
+        students = JSON.parse(saved);
+      } else {
+        // Create empty student objects for IDs 2402061 to 2402120
+        for (let i = 2402061; i <= 2402120; i++) {
+          students[i] = {
+            id: i,
+            name: `Student Name`,
+            college: `College/School Name`,
+            facebook: `https://facebook.com/`,
+            whatsapp: `https://wa.me/`,
+            email: `mailto:email@example.com`
+          };
+        }
+      }
+    }
+
+    // Render all student cards
+    function renderCards() {
+      const grid = document.getElementById('cardsGrid');
+      grid.innerHTML = '';
+
+      for (let i = 2402061; i <= 2402120; i++) {
+        const student = students[i];
+        const card = createCardElement(student);
+        grid.appendChild(card);
+      }
+    }
+
+    // Create individual card element
+    function createCardElement(student) {
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      const photoSrc = `${student.id}.jpg`;
+      const facebookLink = student.facebook || 'https://facebook.com/';
+      const whatsappLink = student.whatsapp || 'https://wa.me/';
+      const emailLink = student.email || 'mailto:email@example.com';
+
+      card.innerHTML = `
+        <div class="card-photo-wrap">
+          <img src="${photoSrc}"
+               onerror="this.onerror=null; this.src='alternative_photo.png';"
+               alt="${student.name}">
+        </div>
+        <div class="card-name" onclick="editStudent(${student.id}, 'name')">${student.name}</div>
+        <div class="card-id">ID ${student.id}</div>
+        <div class="card-college" onclick="editStudent(${student.id}, 'college')">${student.college}</div>
+        <div class="card-socials">
+          <a href="${facebookLink}" target="_blank" rel="noopener" title="Facebook">
+            <img src="facebook.png" alt="Facebook">
+          </a>
+          <a href="${whatsappLink}" target="_blank" rel="noopener" title="WhatsApp">
+            <img src="whatsapp.png" alt="WhatsApp">
+          </a>
+          <a href="${emailLink}" target="_blank" rel="noopener" title="Email">
+            <img src="email.png" alt="Email">
+          </a>
+        </div>
+      `;
+
+      return card;
+    }
+
+    // Open edit modal
+    function editStudent(id, field) {
+      currentEditingId = id;
+      const student = students[id];
+
+      document.getElementById('editName').value = student.name;
+      document.getElementById('editCollege').value = student.college;
+      document.getElementById('editFacebook').value = student.facebook || '';
+      document.getElementById('editWhatsapp').value = student.whatsapp || '';
+      document.getElementById('editEmail').value = student.email ? student.email.replace('mailto:', '') : '';
+
+      document.getElementById('editModal').classList.add('active');
+    }
+
+    // Close modal
+    function closeModal() {
+      document.getElementById('editModal').classList.remove('active');
+      currentEditingId = null;
+    }
+
+    // Save student data
+    function saveStudent() {
+      if (!currentEditingId) return;
+
+      students[currentEditingId] = {
+        id: currentEditingId,
+        name: document.getElementById('editName').value || 'Student Name',
+        college: document.getElementById('editCollege').value || 'College/School Name',
+        facebook: document.getElementById('editFacebook').value || 'https://facebook.com/',
+        whatsapp: document.getElementById('editWhatsapp').value || 'https://wa.me/',
+        email: 'mailto:' + (document.getElementById('editEmail').value || 'email@example.com')
+      };
+
+      // Save to localStorage
+      localStorage.setItem('studentsData', JSON.stringify(students));
+
+      // Re-render cards
+      renderCards();
+
+      // Close modal
+      closeModal();
+    }
+
+    // Close modal on escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Close modal on outside click
+    document.getElementById('editModal').addEventListener('click', (e) => {
+      if (e.target.id === 'editModal') closeModal();
+    });
+
+    // Initialize on page load
+    window.addEventListener('load', () => {
+      initializeStudents();
+      renderCards();
+    });
+  </script>
+
+</body>
+</html>
